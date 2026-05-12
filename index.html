@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kymberly | Fitness & Brand Marketing</title>
+    <meta name="description" content="Entrenadora personal y experta en marketing. Impulsa tu marca mientras transformas tu físico.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#E11D48', // Rose-600
+                        secondary: '#111827', // Gray-900
+                        accent: '#F43F5E', // Rose-500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for elements that need specific transitions or states not easily handled by Tailwind utilities alone */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .modal {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-secondary tracking-tighter">
+                        KYM<span class="text-primary">BERLY</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-gray-600 hover:text-primary font-medium transition-colors">Sobre mí</a>
+                    <a href="#services" class="text-gray-600 hover:text-primary font-medium transition-colors">Servicios</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-primary font-medium transition-colors">Testimonios</a>
+                    <a href="#contact" class="bg-secondary text-white px-6 py-2.5 rounded-full font-medium hover:bg-primary transition-colors shadow-lg shadow-gray-300">Empezar ahora</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Sobre mí</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Servicios</a>
+                <a href="#testimonials" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Testimonios</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-center text-white bg-primary rounded-md mt-4">Contactar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-200 -z-10"></div>
+        <!-- Decorative shapes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 font-semibold text-sm mb-6 border border-rose-200">
+                        Fitness meets Brand Growth
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-secondary tracking-tight mb-6 leading-tight">
+                        Eleva tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-rose-400">físico</span>.<br>
+                        Impulsa tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-700 to-gray-900">marca</span>.
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Soy Kymberly, entrenadora personal y estratega de marketing. Te ayudo a conseguir tu mejor versión física mientras construimos una imagen de marca poderosa e influyente.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="px-8 py-4 bg-primary text-white rounded-full font-bold text-lg hover:bg-rose-700 transition-all shadow-lg hover:shadow-rose-500/30 transform hover:-translate-y-1">
+                            Agenda una consulta
+                        </a>
+                        <a href="#services" class="px-8 py-4 bg-white text-secondary border border-gray-200 rounded-full font-bold text-lg hover:bg-gray-50 transition-all shadow-sm">
+                            Descubre mis servicios
+                        </a>
+                    </div>
+                </div>
+                <div class="relative mt-10 lg:mt-0 hidden md:block">
+                    <!-- Image Placeholder - using a clean layout -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl z-10 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kymberly Entrenadora" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/800x1000/111827/ffffff?text=Kymberly'">
+                        <!-- Overlay gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <p class="font-bold text-xl">Fitness & Marketing</p>
+                            <p class="text-sm opacity-80">La combinación perfecta para el éxito.</p>
+                        </div>
+                    </div>
+                    <!-- Decorative back block -->
+                    <div class="absolute -top-6 -right-6 w-full h-full border-4 border-primary rounded-2xl z-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-5 relative">
+                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sobre Kymberly" class="rounded-2xl shadow-xl w-full object-cover aspect-square" onerror="this.src='https://placehold.co/800x800/E11D48/ffffff?text=Kymberly+Entrenando'">
+                    <div class="absolute -bottom-10 -right-10 bg-secondary text-white p-8 rounded-2xl shadow-2xl hidden md:block">
+                        <p class="text-4xl font-extrabold text-primary mb-1">+5</p>
+                        <p class="font-medium">Años de exp.<br>combinada</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-2">Sobre Mí</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-secondary mb-6">No solo moldeo cuerpos, construyo marcas.</h3>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Mi nombre es Kymberly. Durante años, noté un patrón: profesionales del fitness y emprendedores con un potencial físico increíble, pero sin una marca personal que los respaldara, y viceversa. Decidí unir mis dos pasiones.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Como entrenadora personal certificada, te guío hacia tu meta física con programas basados en ciencia. Como especialista en marketing, utilizo esa transformación y tu disciplina para crear una narrativa de marca atractiva, ya sea para atraer patrocinadores, clientes o simplemente destacar en tu industria.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-rose-100 p-3 rounded-lg">
+                                <i class="fas fa-dumbbell text-primary text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-secondary">Entrenamiento Elite</h4>
+                                <p class="text-gray-600 mt-1">Programas personalizados para resultados reales y sostenibles.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-gray-100 p-3 rounded-lg">
+                                <i class="fas fa-chart-line text-secondary text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-secondary">Estrategia de Marca</h4>
+                                <p class="text-gray-600 mt-1">Posicionamiento y marketing digital para destacar en el mercado.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-2">Mis Servicios</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-secondary mb-4">La sinergia perfecta para tu éxito</h3>
+                <p class="text-lg text-gray-600">Soluciones integrales diseñadas para quienes buscan la excelencia tanto en su bienestar personal como en su proyección profesional.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+                        <i class="fas fa-running text-2xl text-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-secondary mb-3">Coaching Físico 1:1</h4>
+                    <p class="text-gray-600 mb-6">Planificación de entrenamiento y nutrición totalmente adaptada a tu estilo de vida, objetivos y nivel actual. Seguimiento semanal y ajustes constantes.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Rutinas personalizadas</li>
+                        <li class="flex items-center text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Guía nutricional</li>
+                        <li class="flex items-center text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Soporte por WhatsApp</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-secondary rounded-2xl p-8 shadow-xl transform md:-translate-y-4 relative overflow-hidden group">
+                    <!-- background element -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary opacity-10 rounded-bl-full"></div>
+                    
+                    <div class="w-14 h-14 bg-gray-800 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-2xl text-primary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">El Método Híbrido</h4>
+                    <p class="text-gray-300 mb-6">El programa estrella. Combina la transformación física con una estrategia de marketing personal. Ideal para influencers, coaches y emprendedores.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-300"><i class="fas fa-star text-primary mr-2"></i> Todo el Coaching Físico</li>
+                        <li class="flex items-center text-gray-300"><i class="fas fa-star text-primary mr-2"></i> Auditoría de Marca</li>
+                        <li class="flex items-center text-gray-300"><i class="fas fa-star text-primary mr-2"></i> Estrategia de Contenidos</li>
+                    </ul>
+                    <div class="absolute top-4 right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                        MÁS POPULAR
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                        <i class="fas fa-bullhorn text-2xl text-secondary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-secondary mb-3">Marketing de Marca</h4>
+                    <p class="text-gray-600 mb-6">Consultoría pura de marketing y posicionamiento. Para marcas relacionadas con el bienestar, deporte o salud que necesitan escalar su facturación y alcance.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Identidad Visual</li>
+                        <li class="flex items-center text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Campañas Ads (Meta/Google)</li>
+                        <li class="flex items-center text-gray-600"><i class="fas fa-check text-green-500 mr-2"></i> Email Marketing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-64 h-64 bg-rose-50 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-secondary text-center mb-16">Historias de Transformación</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-primary/20 absolute top-6 left-6"></i>
+                    <p class="text-gray-600 italic mb-6 relative z-10 pt-4">"Trabajar con Kymberly cambió las reglas del juego. No solo perdí 12kg y gané músculo, sino que la estrategia de marketing que armamos para mi perfil de Instagram me trajo 5 nuevos clientes de alto valor en un mes. Entiende perfectamente cómo vender salud y bienestar."</p>
+                    <div class="flex items-center mt-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full flex-shrink-0 overflow-hidden">
+                            <img src="https://i.pravatar.cc/150?u=a042581f4e29026024d" alt="Carlos M." class="w-full h-full object-cover">
+                        </div>
+                        <div class="ml-4">
+                            <h5 class="font-bold text-secondary">Carlos M.</h5>
+                            <span class="text-sm text-gray-500">Coach de Vida & Atleta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-primary/20 absolute top-6 left-6"></i>
+                    <p class="text-gray-600 italic mb-6 relative z-10 pt-4">"Contraté a Kym para lanzar mi marca de ropa deportiva. Su enfoque combinando su conocimiento profundo del fitness con tácticas de marketing digital agresivas nos hizo agotar stock en la primera semana. Además, sus rutinas me mantienen a tope de energía."</p>
+                    <div class="flex items-center mt-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full flex-shrink-0 overflow-hidden">
+                            <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Laura V." class="w-full h-full object-cover">
+                        </div>
+                        <div class="ml-4">
+                            <h5 class="font-bold text-secondary">Laura V.</h5>
+                            <span class="text-sm text-gray-500">Fundadora de ActiveWear ES</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-12 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-rose-400">
+                <div>
+                    <p class="text-4xl font-extrabold text-white mb-2">+150</p>
+                    <p class="text-rose-100 text-sm uppercase tracking-wide">Transformaciones</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-extrabold text-white mb-2">40</p>
+                    <p class="text-rose-100 text-sm uppercase tracking-wide">Marcas Impulsadas</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-extrabold text-white mb-2">100%</p>
+                    <p class="text-rose-100 text-sm uppercase tracking-wide">Compromiso</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-extrabold text-white mb-2">24/7</p>
+                    <p class="text-rose-100 text-sm uppercase tracking-wide">Soporte Integral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Contact Info -->
+                    <div class="bg-secondary p-12 text-white flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-4">Demos el primer paso.</h3>
+                            <p class="text-gray-400 mb-8">Cuéntame sobre tus objetivos físicos y los de tu marca. Evaluaremos cómo puedo ayudarte a alcanzar el siguiente nivel.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-envelope text-primary"></i>
+                                    </div>
+                                    <span>hola@kymberlyfitnessbrand.com</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fab fa-instagram text-primary"></i>
+                                    </div>
+                                    <span>@Kymberly_Pro</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-map-marker-alt text-primary"></i>
+                                    </div>
+                                    <span>Asesoramiento Online Global</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12 pt-8 border-t border-gray-800">
+                            <p class="text-sm text-gray-500">"El marketing atrae las miradas, tu disciplina (y físico) las mantiene."</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Form -->
+                    <div class="p-12">
+                        <form id="contactForm" onsubmit="event.preventDefault(); showSuccessMessage();">
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre completo</label>
+                                    <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Tu nombre">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+                                    <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="tu@email.com">
+                                </div>
+                                <div>
+                                    <label for="interest" class="block text-sm font-medium text-gray-700 mb-1">Área de interés principal</label>
+                                    <select id="interest" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                                        <option>El Método Híbrido (Fitness + Marketing)</option>
+                                        <option>Solo Coaching Físico</option>
+                                        <option>Solo Marketing/Asesoría de Marca</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+                                    <textarea id="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Cuéntame sobre ti y tus metas..."></textarea>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input id="privacy-consent" type="checkbox" required class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary focus:ring-2">
+                                    </div>
+                                    <label for="privacy-consent" class="ml-2 text-sm font-medium text-gray-600">
+                                        He leído y acepto la <button type="button" onclick="openModal('modal-privacidad')" class="text-primary hover:underline">Política de Privacidad</button>.
+                                    </label>
+                                </div>
+                                <button type="submit" class="w-full bg-secondary text-white font-bold py-4 rounded-lg hover:bg-primary transition-colors shadow-lg">
+                                    Enviar Mensaje
+                                </button>
+                            </div>
+                            <!-- Success Message (Hidden by default) -->
+                            <div id="successMessage" class="hidden mt-4 p-4 bg-green-50 text-green-800 rounded-lg border border-green-200">
+                                ¡Gracias por tu mensaje! Me pondré en contacto contigo muy pronto.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="text-2xl font-bold tracking-tighter block mb-4">
+                        KYM<span class="text-primary">BERLY</span>
+                    </span>
+                    <p class="text-gray-400 max-w-sm mb-6">Elevando físicos y construyendo marcas poderosas. La estrategia completa para profesionales ambiciosos.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 uppercase text-sm tracking-wider">Enlaces</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-primary transition-colors">Inicio</a></li>
+                        <li><a href="#about" class="hover:text-primary transition-colors">Sobre mí</a></li>
+                        <li><a href="#services" class="hover:text-primary transition-colors">Servicios</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="openModal('modal-aviso')" class="hover:text-primary transition-colors">Aviso Legal</button></li>
+                        <li><button onclick="openModal('modal-privacidad')" class="hover:text-primary transition-colors">Política de Privacidad</button></li>
+                        <li><button onclick="openModal('modal-cookies')" class="hover:text-primary transition-colors">Política de Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2024 Kymberly Fitness & Brand. Todos los derechos reservados.</p>
+                <p class="text-gray-500 text-sm mt-2 md:mt-0">Diseñado para GitHub Pages.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- MODALS PARA PÁGINAS LEGALES -->
+    <!-- Estructura base para mantener el diseño en un solo HTML -->
+
+    <!-- Aviso Legal Modal -->
+    <div id="modal-aviso" class="modal fixed inset-0 z-[100] items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-3xl max-h-[80vh] rounded-2xl shadow-2xl flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <h3 class="text-2xl font-bold text-secondary">Aviso Legal</h3>
+                <button onclick="closeModal('modal-aviso')" class="text-gray-400 hover:text-primary transition-colors p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-600 space-y-4">
+                <p><strong>1. DATOS IDENTIFICATIVOS</strong></p>
+                <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: la persona titular de dominio web es Kymberly [Apellidos] (en adelante Kymberly), con domicilio a estos efectos en [Dirección completa] número de N.I.F.: [Número de NIF/NIE] correo electrónico de contacto: hola@kymberlyfitnessbrand.com del sitio web.</p>
+                
+                <p><strong>2. USUARIOS</strong></p>
+                <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+                
+                <p><strong>3. USO DEL PORTAL</strong></p>
+                <p>El sitio web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a Kymberly o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+                
+                <p><strong>4. PROPIEDAD INTELECTUAL E INDUSTRIAL</strong></p>
+                <p>Kymberly por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, programas de ordenador necesarios para su funcionamiento, acceso y uso, etc.), titularidad de Kymberly o bien de sus licenciantes. Todos los derechos reservados.</p>
+                
+                <p><strong>5. EXCLUSIÓN DE GARANTÍAS Y RESPONSABILIDAD</strong></p>
+                <p>Kymberly no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+            </div>
+            <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeModal('modal-aviso')" class="px-6 py-2 bg-secondary text-white rounded-lg hover:bg-gray-800">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Política de Privacidad Modal -->
+    <div id="modal-privacidad" class="modal fixed inset-0 z-[100] items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-3xl max-h-[80vh] rounded-2xl shadow-2xl flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <h3 class="text-2xl font-bold text-secondary">Política de Privacidad</h3>
+                <button onclick="closeModal('modal-privacidad')" class="text-gray-400 hover:text-primary transition-colors p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-600 space-y-4">
+                <p><strong>INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS</strong></p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Responsable:</strong> Kymberly [Apellidos]</li>
+                    <li><strong>Finalidad:</strong> Gestión de las solicitudes de información a través del formulario de contacto y prestación de los servicios de entrenamiento y asesoramiento en marketing.</li>
+                    <li><strong>Legitimación:</strong> Consentimiento del interesado.</li>
+                    <li><strong>Destinatarios:</strong> No se cederán datos a terceros, salvo obligación legal.</li>
+                    <li><strong>Derechos:</strong> Acceder, rectificar y suprimir los datos, así como otros derechos, como se explica en la información adicional.</li>
+                </ul>
+                
+                <p><strong>INFORMACIÓN ADICIONAL</strong></p>
+                <p>En esta web se respetan y cuidan los datos personales de los usuarios. Como usuario debes saber que tus derechos están garantizados.</p>
+                <p>Kymberly ha adecuado esta web a las exigencias de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), y al Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo de 27 de abril de 2016 relativo a la protección de las personas físicas (RGPD).</p>
+                
+                <p><strong>¿Con qué finalidad tratamos tus datos personales?</strong></p>
+                <p>En Kymberly tratamos la información que nos facilitan las personas interesadas con el fin de gestionar el envío de la información que nos soliciten, proveer a los interesados con ofertas de productos y servicios de su interés relacionados con el fitness y el marketing de marca.</p>
+                
+                <p><strong>¿Por cuánto tiempo conservaremos tus datos?</strong></p>
+                <p>Los datos personales proporcionados se conservarán mientras se mantenga la relación mercantil o no solicites su supresión y durante el plazo por el cuál pudieran derivarse responsabilidades legales por los servicios prestados.</p>
+            </div>
+            <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeModal('modal-privacidad')" class="px-6 py-2 bg-secondary text-white rounded-lg hover:bg-gray-800">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Política de Cookies Modal -->
+    <div id="modal-cookies" class="modal fixed inset-0 z-[100] items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-3xl max-h-[80vh] rounded-2xl shadow-2xl flex flex-col">
+            <div class="flex justify-between items-center p-6 border-b border-gray-100">
+                <h3 class="text-2xl font-bold text-secondary">Política de Cookies</h3>
+                <button onclick="closeModal('modal-cookies')" class="text-gray-400 hover:text-primary transition-colors p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-600 space-y-4">
+                <p><strong>¿QUÉ SON LAS COOKIES?</strong></p>
+                <p>Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+                
+                <p><strong>¿QUÉ TIPOS DE COOKIES UTILIZA ESTA PÁGINA WEB?</strong></p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan.</li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado. (Ej. Google Analytics).</li>
+                </ul>
+                
+                <p><strong>DESACTIVACIÓN Y ELIMINACIÓN DE COOKIES</strong></p>
+                <p>Tienes la opción de permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador instalado en su equipo.</p>
+                <ul class="list-disc pl-5">
+                    <li>Para más información sobre el navegador Chrome pulsa <a href="#" class="text-primary hover:underline">aquí</a>.</li>
+                    <li>Para más información sobre el navegador Firefox pulsa <a href="#" class="text-primary hover:underline">aquí</a>.</li>
+                    <li>Para más información sobre el navegador Safari pulsa <a href="#" class="text-primary hover:underline">aquí</a>.</li>
+                </ul>
+            </div>
+            <div class="p-6 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeModal('modal-cookies')" class="px-6 py-2 bg-secondary text-white rounded-lg hover:bg-gray-800">Aceptar y Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner Cookies Flotante (Simulación) -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-secondary text-white p-4 z-40 transform transition-transform duration-500 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-sm text-gray-300">
+                Utilizamos cookies propias y de terceros para fines analíticos y para mostrarte publicidad personalizada en base a un perfil elaborado a partir de tus hábitos de navegación.
+            </p>
+            <div class="flex flex-shrink-0 gap-3">
+                <button onclick="openModal('modal-cookies')" class="text-sm font-medium text-gray-400 hover:text-white underline">Saber más</button>
+                <button onclick="acceptCookies()" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-rose-700 transition-colors">Aceptar todas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar shadow on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Form Submission Simulation
+        function showSuccessMessage() {
+            const form = document.getElementById('contactForm');
+            const successMsg = document.getElementById('successMessage');
+            
+            // Simula envío
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                successMsg.classList.remove('hidden');
+                form.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+                
+                // Ocultar mensaje después de unos segundos
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        }
+
+        // Modal Logic
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling background
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Cookie Banner Logic
+        function acceptCookies() {
+            document.getElementById('cookie-banner').style.transform = 'translateY(100%)';
+            // Here you would normally set a cookie/localStorage to remember the choice
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        // Check on load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('cookiesAccepted') === 'true') {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
